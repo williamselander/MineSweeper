@@ -181,24 +181,22 @@ public class BoardView extends VBox {
             timer.setText("---");
         }
         switch (gameStatus) {
-            case GameStatus.WON -> {
+            case WON -> {
                 timeline.stop();
                 updateCounter("Win!");
+                createWinSmiley();
             }
-            case GameStatus.LOST -> {
+            case LOST -> {
                 timeline.stop();
                 updateCounter("Lost!");
+                createSadSmiley();
             }
-            default -> updateCounter(String.valueOf(totalMines));
+            case ACTIVE -> {
+                updateCounter(String.valueOf(totalMines));
+                createHappySmiley();
+            }
 
         }
-        switch (gameStatus) {
-            case GameStatus.ACTIVE -> createHappySmiley();
-
-            case GameStatus.WON -> createWinSmiley();
-
-            default -> createSadSmiley();
-            }
 
         //Loopa igenom nya board
         loopThroughBoard(board);

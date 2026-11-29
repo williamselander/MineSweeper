@@ -26,8 +26,10 @@ public class Controller {
                     row,col, boardView.getRowsBoard(), boardView.getColsBoard()
             );
         }
+
         board.reveal(row, col);
         board.checkWinCondition();
+
         boardView.updateBoard(board.getBoard(), board.getStatus(), board.getTotalMinesForCounter());
         }
 
